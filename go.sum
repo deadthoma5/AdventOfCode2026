@@ -1,0 +1,4 @@
+github.com/deadthoma5/aocd-go v0.0.0-20261202000858-c47d69a731ba h1:8M69M0BHXsBQQYV8TEoTlXMNTYu5+t0EqpiHwWcgV8k=
+github.com/deadthoma5/aocd-go v0.0.0-20261202000858-c47d69a731ba/go.mod h1:c2Beh440kshJFSlR2v31wMl+aRBL9N0XAToDVSltBoI=
+golang.org/x/net v0.63.0 h1:HCoTmNh9EpD1PpK8gBNFY4gcTY4N+KQEO8ylfIKqFJ0=
+golang.org/x/net v0.63.0/go.mod h1:15JLg3IX1bLjHK264EZQEbIpTiR/KVLuo9CTRWd0pig=
