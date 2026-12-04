@@ -13,7 +13,11 @@ func Part1(input string) int {
 }
 
 func Part2(input string) int {
-	return 0
+	numbers := countFrequencies(input)
+	slices.Reverse(numbers)
+	// Get the bottom 3 least common
+	bottom3 := numbers[:3]
+	return bottom3[0] * bottom3[1] * top3[2]
 }
 
 func main() {
