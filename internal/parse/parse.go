@@ -1,4 +1,5 @@
-// Package parse splits puzzle input into lines and blocks of lines.
+// Package parse splits puzzle input into lines, blocks of lines, and
+// whitespace-delimited fields.
 package parse
 
 import "strings"
@@ -33,4 +34,18 @@ func Blocks(input string) [][]string {
 		blocks = append(blocks, cur)
 	}
 	return blocks
+}
+
+// Fields splits input into lines (see Lines) and then splits each line into
+// whitespace-delimited chunks. Blank inner lines yield empty slices.
+func Fields(input string) [][]string {
+	lines := Lines(input)
+	if lines == nil {
+		return nil
+	}
+	out := make([][]string, len(lines))
+	for i, l := range lines {
+		out[i] = strings.Fields(l)
+	}
+	return out
 }

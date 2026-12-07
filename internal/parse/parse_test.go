@@ -47,3 +47,23 @@ func TestBlocks(t *testing.T) {
 		})
 	}
 }
+
+func TestFields(t *testing.T) {
+	tests := []struct {
+		name, in string
+		want     [][]string
+	}{
+		{"empty", "", nil},
+		{"one line", "[9] [*9] [/2]", [][]string{{"[9]", "[*9]", "[/2]"}}},
+		{"extra spaces", "  a   b\t c \n", [][]string{{"a", "b", "c"}}},
+		{"multi line", "a b\nc\n", [][]string{{"a", "b"}, {"c"}}},
+		{"inner blank", "a\n\nb", [][]string{{"a"}, {}, {"b"}}},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			if got := Fields(tc.in); !reflect.DeepEqual(got, tc.want) {
+				t.Errorf("Fields(%q) = %q, want %q", tc.in, got, tc.want)
+			}
+		})
+	}
+}

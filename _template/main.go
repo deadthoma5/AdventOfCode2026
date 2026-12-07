@@ -31,9 +31,9 @@ func main() {
 	fmt.Println("part 2:", b)
 
 	if *submit != 0 {
-		part, ans := aocd.PartA, a
+		part, ans := aocd.PartA, any(a)
 		if *submit == 2 {
-			part, ans = aocd.PartB, b
+			part, ans = aocd.PartB, any(b)
 		}
 		res, err := aocd.Submit(year, day, part, ans)
 		if err != nil {
