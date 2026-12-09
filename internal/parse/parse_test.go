@@ -67,3 +67,32 @@ func TestFields(t *testing.T) {
 		})
 	}
 }
+
+func TestKeyValues(t *testing.T) {
+	tests := []struct {
+		name, in string
+		want     map[string]string
+		wantErr  bool
+	}{
+		{"empty", "", map[string]string{}, false},
+		{"day08 sample", "Seed: abcde\nPassword start: 60\nPassword length: 8\n",
+			map[string]string{"Seed": "abcde", "Password start": "60", "Password length": "8"}, false},
+		{"first colon only", "Time: 12:30", map[string]string{"Time": "12:30"}, false},
+		{"empty value", "a:", map[string]string{"a": ""}, false},
+		{"crlf and blank lines", "a: 1\r\n\r\nb: 2\r\n", map[string]string{"a": "1", "b": "2"}, false},
+		{"no colon", "a 1", nil, true},
+		{"empty key", ": 1", nil, true},
+		{"duplicate key", "a: 1\na: 2", nil, true},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			got, err := KeyValues(tc.in)
+			if (err != nil) != tc.wantErr {
+				t.Fatalf("KeyValues(%q) error = %v, wantErr %v", tc.in, err, tc.wantErr)
+			}
+			if !tc.wantErr && !reflect.DeepEqual(got, tc.want) {
+				t.Errorf("KeyValues(%q) = %q, want %q", tc.in, got, tc.want)
+			}
+		})
+	}
+}

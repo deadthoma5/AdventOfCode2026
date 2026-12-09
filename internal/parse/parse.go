@@ -1,8 +1,11 @@
-// Package parse splits puzzle input into lines, blocks of lines, and
-// whitespace-delimited fields.
+// Package parse splits puzzle input into lines, blocks of lines,
+// whitespace-delimited fields, and "Key: value" pairs.
 package parse
 
-import "strings"
+import (
+	"fmt"
+	"strings"
+)
 
 // Lines splits input into lines, dropping any \r and leading/trailing blank
 // lines. Blank lines in the middle are kept as empty strings.
@@ -48,4 +51,30 @@ func Fields(input string) [][]string {
 		out[i] = strings.Fields(l)
 	}
 	return out
+}
+
+// KeyValues parses lines of the form "Key: value" into a map, splitting each
+// line at its first colon and trimming spaces around key and value. Blank
+// lines are skipped. A line without a colon, an empty key, or a repeated key
+// is an error.
+func KeyValues(input string) (map[string]string, error) {
+	out := map[string]string{}
+	for _, line := range Lines(input) {
+		if strings.TrimSpace(line) == "" {
+			continue
+		}
+		k, v, ok := strings.Cut(line, ":")
+		if !ok {
+			return nil, fmt.Errorf("no colon in line %q", line)
+		}
+		k, v = strings.TrimSpace(k), strings.TrimSpace(v)
+		if k == "" {
+			return nil, fmt.Errorf("empty key in line %q", line)
+		}
+		if _, dup := out[k]; dup {
+			return nil, fmt.Errorf("duplicate key %q", k)
+		}
+		out[k] = v
+	}
+	return out, nil
 }
